@@ -15,7 +15,7 @@ struct TransactionHistorySection: View {
             ForEach(transactions.reversed()) { transaction in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text(transaction.amount, format: .currency(code: Locale.current.currency?.identifier ?? "EUR"))
+                        Text(transaction.amount, format: .number.precision(.fractionLength(2)))
                             .font(.headline)
                         Spacer()
                         Text(transaction.status.rawValue.capitalized)

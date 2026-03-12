@@ -48,7 +48,7 @@ final class TransferViewModel {
     // MARK: - Actions
 
     func executeTransfer() async {
-        guard let amount = Decimal(string: amountText) else {
+        guard let amount = Decimal(string: amountText, locale: Locale.current) else {
             presentAlert(message: String(localized: "Please enter a valid numeric amount."), success: false)
             return
         }

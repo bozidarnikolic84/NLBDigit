@@ -22,7 +22,7 @@ struct AccountsSection: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Text(account.balance, format: .currency(code: Locale.current.currency?.identifier ?? "EUR"))
+                    Text(account.balance, format: .number.precision(.fractionLength(2)))
                         .font(.subheadline)
                         .monospacedDigit()
                 }
